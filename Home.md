@@ -77,3 +77,37 @@ docker tag <IMAGE_ID> artifacts.mitre.org:8200/cqf-ruler-preloaded:0.1.1
 
 docker push artifacts.mitre.org:8200/cqf-ruler-preloaded
 ```
+
+## Development Dependencies
+### NDJSON File Server
+
+This serves the files at `http://<host>:7070/<file-name>`.
+
+### Keycloak
+
+The admin dashboard can be accessed at `http://<host>:9090/auth/admin/`.
+
+Default admin credentials are: Username: `admin`, Password: `Pa55w0rd`.
+
+### FHIR Bulk Data Proxy
+
+#### Build
+
+If outside the mitre network, the fhir-bulk-proxy server will need to be built locally. Clone the `connectathon` repo
+
+``` bash
+git clone https://github.com/DBCG/connectathon.git
+```
+
+Change into the `fhir-bulk-proxy` directory and build the image
+
+``` bash
+cd fhir-bulk-proxy
+docker-compose build
+```
+
+Then update the docker-compose.yml to use the built image instead of the one from artifacts.mitre.org:8200.
+
+#### Usage
+
+To use the proxy during an Inferno sequence, point the Inferno instance at `http://fhir-bulk-proxy:5000` when selecting a module, then run the bulk data reporting sequence
